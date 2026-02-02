@@ -15,7 +15,7 @@ function getMovies(page = 1, query = "") {
   spinner(true);
 
   $.ajax({
-    url: "https://yts.lt/api/v2/list_movies.json",
+    url: "https://yts.bz/api/v2/list_movies.json",
     data: { limit, page, query_term: query },
     success(res) {
       const movies = res.data.movies || [];
@@ -143,7 +143,7 @@ if (movieId) {
   spinner(true);
 
   $.ajax({
-    url: "https://yts.lt/api/v2/movie_details.json",
+    url: "https://yts.bz/api/v2/movie_details.json",
     data: { movie_id: movieId },
     success(res) {
       const m = res.data.movie;
@@ -171,7 +171,7 @@ if (movieId) {
 
 function loadSimilar(id) {
   $.ajax({
-    url: "https://yts.lt/api/v2/movie_suggestions.json",
+    url: "https://yts.bz/api/v2/movie_suggestions.json",
     data: { movie_id: id },
     success(res) {
       $("#similarMovies").empty();
@@ -209,7 +209,7 @@ function fetchMovies() {
     '<p class="col-span-full text-yellow-500 text-center">Loading...</p>'
   );
 
-  $.getJSON("https://yts.lt/api/v2/list_movies.json", params, (res) => {
+  $.getJSON("https://yts.bz/api/v2/list_movies.json", params, (res) => {
     const movies = res.data.movies || [];
     $("#results").empty();
 
